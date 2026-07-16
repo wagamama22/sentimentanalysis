@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Web based Sentiment Viewer</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 20px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      th {
+        background: #eee;
+      }
+      textarea {
+        width: 100%;
+        height: 80px;
+      }
+      .box {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 20px;
+      }
+
+      button[name="enable_live"] {
+        background: linear-gradient(135deg, #6a5acd, #836fff);
+        color: white;
+        padding: 14px 26px;
+        border: none;
+        border-radius: 30px;
+        font-size: 17px;
+        cursor: pointer;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+      }
+
+      button[name="enable_live"]:hover {
+        opacity: 0.85;
+      }
+
+      button[name="analyze_live"] {
+        background-color: #28a745;
+        color: white;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      button[name="enable_live"]:hover {
+        background-color: #1e7e34;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Web Base Sentiment Analysis</h1>
+
+    <!-- BUTTON TO ENABLE LIVE INPUT -->
+    <form method="POST">
+      <button name="enable_live" type="submit">Paste your dataset</button>
+    </form>
+
+    <!-- LIVE INPUT SECTION (only appears after button click) -->
+    {% if live_enabled %}
+    <div class="box">
+      <h2>Analyze your dataset</h2>
+
+      <form method="POST">
+        <textarea
+          name="live_text"
+          placeholder="Type or paste text here..."
+        ></textarea>
+        <br /><br />
+        <button name="analyze_live" type="submit">Analyze Sentiment</button>
+      </form>
+
+      {% if live_result %}
+      <h3>Result:</h3>
+      <p><strong>Text:</strong> {{ live_result.text }}</p>
+      <p><strong>Positive:</strong> {{ live_result.pos }}</p>
+      <p><strong>Negative:</strong> {{ live_result.neg }}</p>
+      <p><strong>Neutral:</strong> {{ live_result.neu }}</p>
+      <p><strong>Compound:</strong> {{ live_result.compound }}</p>
+      <p><strong>Label:</strong> {{ live_result.label }}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- CSV TABLE ALWAYS SHOWS FIRST -->
+    <h2>Dataset Sentiment Results</h2>
+    <table>
+      <tr>
+        <th>Text</th>
+        <th>Positive</th>
+        <th>Negative</th>
+        <th>Neutral</th>
+        <th>Compound</th>
+        <th>Label</th>
+      </tr>
+
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.text }}</td>
+        <td>{{ row.pos }}</td>
+        <td>{{ row.neg }}</td>
+        <td>{{ row.neu }}</td>
+        <td>{{ row.compound }}</td>
+        <td>{{ row.label }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
